@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 6 - División de Fracciones</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos personalizados para las fracciones matemáticas */
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin: 0 0.25rem;
+        }
+        .math-num {
+            padding: 0 0.25rem;
+            line-height: 1.2;
+        }
+        .math-den {
+            padding: 0 0.25rem;
+            line-height: 1.2;
+            border-top: 2px solid #1f2937; /* Gray-800 */
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar flechas en inputs de número */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Encabezado -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Matemática 6to Grado</h1>
+            <p class="text-indigo-100 text-lg">Unidad 6: División de fracciones</p>
+        </div>
+        
+        <!-- Navegación por pestañas -->
+        <nav class="max-w-5xl mx-auto px-4 flex justify-center space-x-1 md:space-x-4">
+            <button onclick="switchTab('aprender')" id="tab-aprender" class="px-4 py-3 bg-white text-indigo-600 font-semibold rounded-t-lg transition-colors border-b-4 border-transparent hover:bg-indigo-50 flex items-center gap-2">
+                <i class="fas fa-book-open"></i> <span class="hidden sm:inline">Aprender</span>
+            </button>
+            <button onclick="switchTab('practicar')" id="tab-practicar" class="px-4 py-3 text-indigo-100 font-semibold rounded-t-lg transition-colors border-b-4 border-transparent hover:bg-indigo-500 hover:text-white flex items-center gap-2">
+                <i class="fas fa-pencil-alt"></i> <span class="hidden sm:inline">Practicar</span>
+            </button>
+            <button onclick="switchTab('prueba')" id="tab-prueba" class="px-4 py-3 text-indigo-100 font-semibold rounded-t-lg transition-colors border-b-4 border-transparent hover:bg-indigo-500 hover:text-white flex items-center gap-2">
+                <i class="fas fa-clipboard-check"></i> <span class="hidden sm:inline">Prueba</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow w-full max-w-5xl mx-auto p-4 md:p-6 pb-12">
+        
+        <!-- SECCIÓN 1: APRENDER -->
+        <section id="aprender" class="tab-content active">
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 mb-6 border border-slate-200">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2"><i class="fas fa-bullseye mr-2 text-indigo-500"></i>Objetivos de la Unidad</h2>
+                <ul class="list-disc pl-6 space-y-2 text-slate-700 mb-8">
+                    <li>Realizar cálculo de división de fracción entre fracción.</li>
+                    <li>Realizar cálculo de división de número natural entre fracción o de fracción entre número natural.</li>
+                    <li>Interpretar cociente en operaciones con fracciones.</li>
+                    <li><strong>Utilizar el número recíproco</strong> para calcular división con fracciones.</li>
+                    <li>Resolver problemas aplicando conocimientos sobre división con fracciones.</li>
+                </ul>
+
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2"><i class="fas fa-lightbulb mr-2 text-indigo-500"></i>¿Cómo se dividen las fracciones?</h2>
+                <div class="bg-indigo-50 rounded-lg p-5 mb-8 border-l-4 border-indigo-500">
+                    <p class="text-lg mb-4">Para dividir una fracción por otra, utilizamos una regla muy sencilla relacionada con el <strong>número recíproco</strong> del divisor.</p>
+                    <p class="font-bold text-xl text-center mb-4">
+                        "Se cambia el signo de división <span class="text-red-500">(÷)</span> por el de multiplicación <span class="text-green-500">(×)</span> y se invierte la segunda fracción (el divisor)."
+                    </p>
+                    <div class="flex items-center justify-center text-2xl font-bold mb-2">
+                        <div class="math-frac text-blue-700"><span class="math-num">2</span><span class="math-den">3</span></div>
+                        <span class="mx-3 text-red-500">÷</span>
+                        <div class="math-frac text-purple-700"><span class="math-num">4</span><span class="math-den">5</span></div>
+                        <span class="mx-3">=</span>
+                        <div class="math-frac text-blue-700"><span class="math-num">2</span><span class="math-den">3</span></div>
+                        <span class="mx-3 text-green-500">×</span>
+                        <div class="math-frac text-purple-700"><span class="math-num">5</span><span class="math-den">4</span></div>
+                        <span class="mx-3">=</span>
+                        <div class="math-frac text-slate-800"><span class="math-num">10</span><span class="math-den">12</span></div>
+                        <span class="mx-3">=</span>
+                        <div class="math-frac text-indigo-700"><span class="math-num">5</span><span class="math-den">6</span></div>
+                    </div>
+                    <p class="text-center text-sm text-slate-500 mt-2">*(Recuerda siempre simplificar tu respuesta)*</p>
+                </div>
+
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2"><i class="fas fa-paint-roller mr-2 text-indigo-500"></i>Ejemplo Aplicado: El problema de la pintura</h2>
+                <div class="bg-amber-50 rounded-lg p-5 border border-amber-200">
+                    <p class="mb-4 italic text-slate-800">"Con <div class="math-frac"><span class="math-num">4</span><span class="math-den">5</span></div> de galón de pintura se pinta <div class="math-frac"><span class="math-num">3</span><span class="math-den">4</span></div> m². ¿Cuántos m² se pueden pintar con 1 galón de pintura?"</p>
+                    
+                    <p class="mb-2 font-semibold text-amber-800">Planteamiento:</p>
+                    <p class="mb-4">Para resolver esto, dividimos el área pintada entre la cantidad de galones utilizada:</p>
+                    
+                    <div class="flex items-center text-xl bg-white p-4 rounded shadow-sm inline-flex mb-4">
+                        <div class="math-frac"><span class="math-num">3</span><span class="math-den">4</span></div>
+                        <span class="mx-2">÷</span>
+                        <div class="math-frac"><span class="math-num">4</span><span class="math-den">5</span></div>
+                        <span class="mx-2">=</span>
+                        <div class="math-frac"><span class="math-num">3</span><span class="math-den">4</span></div>
+                        <span class="mx-2">×</span>
+                        <div class="math-frac"><span class="math-num">5</span><span class="math-den">4</span></div>
+                        <span class="mx-2">=</span>
+                        <div class="math-frac"><span class="math-num">15</span><span class="math-den">16</span></div>
+                        <span class="ml-2">m²</span>
+                    </div>
+                    <p><strong>Respuesta:</strong> Con 1 galón se pueden pintar <div class="math-frac"><span class="math-num">15</span><span class="math-den">16</span></div> m².</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PRACTICAR -->
+        <section id="practicar" class="tab-content">
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-slate-200 max-w-2xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-indigo-700">Ejercitador Infinito</h2>
+                    <p class="text-slate-500 mt-2">Resuelve la división y escribe la respuesta en su forma más simple.</p>
+                </div>
+
+                <div class="flex flex-col items-center bg-slate-50 p-8 rounded-xl border-2 border-dashed border-slate-300">
+                    <!-- Ejercicio generado -->
+                    <div id="practice-problem" class="flex items-center text-4xl md:text-5xl font-bold mb-8">
+                        <!-- Generado por JS -->
+                    </div>
+
+                    <!-- Entradas de usuario -->
+                    <div class="flex items-center text-3xl font-bold gap-4">
+                        <span>=</span>
+                        <div class="flex flex-col gap-2">
+                            <input type="number" id="prac-ans-num" class="w-20 md:w-24 h-12 text-center text-2xl border-2 border-slate-400 rounded focus:border-indigo-500 focus:outline-none" placeholder="?">
+                            <hr class="border-t-4 border-slate-800 rounded">
+                            <input type="number" id="prac-ans-den" class="w-20 md:w-24 h-12 text-center text-2xl border-2 border-slate-400 rounded focus:border-indigo-500 focus:outline-none" placeholder="?">
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 text-center">Si tu respuesta es un número entero, coloca 1 en el denominador.</p>
+
+                    <!-- Mensaje de Feedback -->
+                    <div id="practice-feedback" class="mt-6 text-lg font-bold min-h-[2rem]"></div>
+
+                    <!-- Controles -->
+                    <div class="mt-8 flex gap-4">
+                        <button onclick="checkPractice()" id="btn-comprobar" class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow hover:bg-indigo-700 transition">Comprobar</button>
+                        <button onclick="nextPractice()" id="btn-siguiente" class="px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-lg shadow hover:bg-slate-300 transition hidden">Siguiente <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-between items-center text-slate-500 font-medium px-4">
+                    <span>Aciertos: <span id="score-correct" class="text-green-600">0</span></span>
+                    <span>Errores: <span id="score-wrong" class="text-red-500">0</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PRUEBA -->
+        <section id="prueba" class="tab-content">
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-slate-200">
+                <div class="mb-8 border-b pb-4">
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-2">Prueba Final</h2>
+                    <p class="text-slate-600">Realice los cálculos. Exprese el resultado en su forma más simple. (Ejercicios extraídos del texto oficial de 6to grado).</p>
+                </div>
+
+                <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+                    <!-- Las preguntas se inyectan mediante JS -->
+                </div>
+
+                <div class="mt-12 text-center pt-8 border-t border-slate-200">
+                    <button onclick="gradeQuiz()" id="btn-calificar" class="px-8 py-4 bg-green-600 text-white text-xl font-bold rounded-xl shadow-lg hover:bg-green-700 hover:scale-105 transition transform">
+                        <i class="fas fa-check-double mr-2"></i> Calificar Prueba
+                    </button>
+                    <div id="quiz-results" class="mt-6 hidden">
+                        <h3 class="text-3xl font-bold text-slate-800">Tu calificación: <span id="quiz-score" class="text-indigo-600"></span></h3>
+                        <p id="quiz-message" class="text-lg mt-2 font-medium"></p>
+                        <button onclick="resetQuiz()" class="mt-4 px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded hover:bg-slate-300 transition">Intentar de nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center mt-auto">
+        <p>Herramienta interactiva de estudio basada en los contenidos de Matemática de 6to Grado.</p>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        // === NAVEGACIÓN DE PESTAÑAS ===
+        function switchTab(tabId) {
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Restablecer estilos de botones
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('bg-white', 'text-indigo-600');
+                el.classList.add('text-indigo-100');
+            });
+
+            // Mostrar contenido actual
+            document.getElementById(tabId).classList.add('active');
+            
+            // Resaltar botón actual
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('text-indigo-100');
+            activeBtn.classList.add('bg-white', 'text-indigo-600');
+        }
+
+        // === UTILIDADES MATEMÁTICAS ===
+        
+        // Máximo común divisor (MCD)
+        function gcd(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        // Simplificar fracción, devuelve [numerador, denominador]
+        function simplify(n, d) {
+            if (d === 0) return [0, 0];
+            const divisor = gcd(n, d);
+            let simpN = n / divisor;
+            let simpD = d / divisor;
+            // Manejar signos
+            if (simpD < 0) {
+                simpN = -simpN;
+                simpD = -simpD;
+            }
+            return [simpN, simpD];
+        }
+
+        // Generador de HTML para fracciones
+        function renderFraction(n, d, isMixed = false, whole = 0) {
+            if (d === 1 && !isMixed) {
+                return `<span class="mx-1">${n}</span>`;
+            }
+            
+            let mixedHtml = '';
+            if (isMixed && whole !== 0) {
+                mixedHtml = `<span class="mr-1">${whole}</span>`;
+            }
+
+            return `
+                ${mixedHtml}
+                <div class="math-frac">
+                    <span class="math-num">${n}</span>
+                    <span class="math-den">${d}</span>
+                </div>
+            `;
+        }
+
+        function getRndInteger(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) ) + min;
+        }
+
+        // === LÓGICA DE LA SECCIÓN PRACTICAR ===
+        
+        let currentPractice = null;
+        let pCorrect = 0;
+        let pWrong = 0;
+
+        function generatePracticeProblem() {
+            // Decidir tipo de problema: 0 = frac/frac, 1 = entero/frac, 2 = frac/entero
+            const type = getRndInteger(0, 2);
+            let n1, d1, n2, d2;
+
+            if (type === 0) {
+                n1 = getRndInteger(1, 9); d1 = getRndInteger(2, 9);
+                n2 = getRndInteger(1, 9); d2 = getRndInteger(2, 9);
+            } else if (type === 1) {
+                n1 = getRndInteger(1, 8); d1 = 1; // Entero
+                n2 = getRndInteger(1, 9); d2 = getRndInteger(2, 9);
+            } else {
+                n1 = getRndInteger(1, 9); d1 = getRndInteger(2, 9);
+                n2 = getRndInteger(2, 8); d2 = 1; // Entero
+            }
+
+            // Simplificamos los generados (opcional, pero ayuda a que se vea mejor)
+            let [sn1, sd1] = simplify(n1, d1);
+            let [sn2, sd2] = simplify(n2, d2);
+
+            // Calcular respuesta esperada
+            // a/b / c/d = a/b * d/c = (a*d) / (b*c)
+            let ansNum = sn1 * sd2;
+            let ansDen = sd1 * sn2;
+            
+            let [finalNum, finalDen] = simplify(ansNum, ansDen);
+
+            currentPractice = {
+                finalNum: finalNum,
+                finalDen: finalDen
+            };
+
+            // Renderizar problema
+            const container = document.getElementById('practice-problem');
+            container.innerHTML = `
+                ${renderFraction(sn1, sd1)}
+                <span class="mx-4 text-indigo-500">÷</span>
+                ${renderFraction(sn2, sd2)}
+            `;
+
+            // Resetear inputs
+            document.getElementById('prac-ans-num').value = '';
+            document.getElementById('prac-ans-den').value = '';
+            document.getElementById('prac-ans-num').disabled = false;
+            document.getElementById('prac-ans-den').disabled = false;
+            
+            // Resetear UI
+            document.getElementById('practice-feedback').innerHTML = '';
+            document.getElementById('btn-comprobar').classList.remove('hidden');
+            document.getElementById('btn-siguiente').classList.add('hidden');
+            
+            // Focus al primer input
+            document.getElementById('prac-ans-num').focus();
+        }
+
+        function checkPractice() {
+            const numInput = parseInt(document.getElementById('prac-ans-num').value);
+            const denInputRaw = document.getElementById('prac-ans-den').value;
+            const denInput = denInputRaw === '' ? 1 : parseInt(denInputRaw); // Si lo deja en blanco, asume 1
+            const feedback = document.getElementById('practice-feedback');
+
+            if (isNaN(numInput)) {
+                feedback.innerHTML = '<span class="text-orange-500"><i class="fas fa-exclamation-triangle"></i> Ingresa un numerador.</span>';
+                return;
+            }
+            if (denInput === 0) {
+                feedback.innerHTML = '<span class="text-red-500"><i class="fas fa-exclamation-circle"></i> El denominador no puede ser cero.</span>';
+                return;
+            }
+
+            // Simplificar lo que puso el usuario por si acaso es una fracción equivalente no reducida
+            let [userNum, userDen] = simplify(numInput, denInput);
+
+            if (userNum === currentPractice.finalNum && userDen === currentPractice.finalDen) {
+                // Correcto
+                feedback.innerHTML = '<span class="text-green-600"><i class="fas fa-check-circle text-xl"></i> ¡Correcto! Excelente trabajo.</span>';
+                pCorrect++;
+                document.getElementById('score-correct').innerText = pCorrect;
+                
+                // Deshabilitar inputs
+                document.getElementById('prac-ans-num').disabled = true;
+                document.getElementById('prac-ans-den').disabled = true;
+                
+                // Cambiar botones
+                document.getElementById('btn-comprobar').classList.add('hidden');
+                document.getElementById('btn-siguiente').classList.remove('hidden');
+            } else {
+                // Verificar si la respuesta es correcta pero no está simplificada
+                if (numInput * currentPractice.finalDen === denInput * currentPractice.finalNum) {
+                    feedback.innerHTML = '<span class="text-orange-500"><i class="fas fa-info-circle"></i> La respuesta es correcta, pero <strong>debes simplificarla</strong>.</span>';
+                } else {
+                    // Incorrecto
+                    feedback.innerHTML = '<span class="text-red-500"><i class="fas fa-times-circle"></i> Incorrecto. Revisa tus cálculos e intenta de nuevo.</span>';
+                    pWrong++;
+                    document.getElementById('score-wrong').innerText = pWrong;
+                }
+            }
+        }
+
+        function nextPractice() {
+            generatePracticeProblem();
+        }
+
+
+        // === LÓGICA DE LA SECCIÓN PRUEBA ===
+        
+        // Extraído exactamente del PDF "Matematica_6to_-_Unidad_6_-_Division_de_fracciones.pdf", Prueba (Página 10).
+        const quizData = [
+            { id: 1, text: "2/5 ÷ 1/2", n1: 2, d1: 5, n2: 1, d2: 2, whole1: 0, whole2: 0 },
+            { id: 2, text: "9/10 ÷ 2/3", n1: 9, d1: 10, n2: 2, d2: 3, whole1: 0, whole2: 0 },
+            { id: 3, text: "2 ÷ 2/3", n1: 2, d1: 1, n2: 2, d2: 3, whole1: 0, whole2: 0 },
+            { id: 4, text: "2/5 ÷ 2", n1: 2, d1: 5, n2: 2, d2: 1, whole1: 0, whole2: 0 },
+            { id: 5, text: "3 ÷ 1 1/3", n1: 3, d1: 1, n2: 1, d2: 3, whole1: 0, whole2: 1 }, // 3 ÷ 4/3
+            { id: 6, text: "1 1/5 ÷ 1/2", n1: 1, d1: 5, n2: 1, d2: 2, whole1: 1, whole2: 0 }  // 6/5 ÷ 1/2
+        ];
+
+        let quizAnswers = [];
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizAnswers = [];
+
+            quizData.forEach((q, index) => {
+                // Convertir mixtos a impropios para calcular respuesta
+                let actN1 = q.n1 + (q.whole1 * q.d1);
+                let actN2 = q.n2 + (q.whole2 * q.d2);
+                
+                let ansNum = actN1 * q.d2;
+                let ansDen = q.d1 * actN2;
+                
+                let [fNum, fDen] = simplify(ansNum, ansDen);
+                quizAnswers.push({ num: fNum, den: fDen });
+
+                // Crear HTML
+                const qHtml = `
+                    <div class="flex items-center justify-between bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="flex items-center text-xl sm:text-2xl font-bold">
+                            <span class="text-slate-500 mr-3 text-lg">${index + 1})</span>
+                            ${renderFraction(q.n1, q.d1, q.whole1 > 0, q.whole1)}
+                            <span class="mx-3 text-indigo-500">÷</span>
+                            ${renderFraction(q.n2, q.d2, q.whole2 > 0, q.whole2)}
+                        </div>
+                        <div class="flex items-center font-bold gap-2">
+                            <span class="mx-2">=</span>
+                            <div class="flex flex-col gap-1">
+                                <input type="number" id="q-num-${index}" class="w-12 sm:w-16 h-10 text-center border border-slate-400 rounded focus:border-indigo-500 focus:outline-none bg-white">
+                                <hr class="border-t-2 border-slate-800 rounded">
+                                <input type="number" id="q-den-${index}" class="w-12 sm:w-16 h-10 text-center border border-slate-400 rounded focus:border-indigo-500 focus:outline-none bg-white">
+                            </div>
+                            <div id="q-icon-${index}" class="w-6 ml-2 text-2xl hidden"></div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += qHtml;
+            });
+        }
+
+        function gradeQuiz() {
+            let correctCount = 0;
+            const total = quizData.length;
+
+            quizAnswers.forEach((ans, index) => {
+                const nInput = document.getElementById(`q-num-${index}`);
+                const dInputRaw = document.getElementById(`q-den-${index}`);
+                const icon = document.getElementById(`q-icon-${index}`);
+                
+                const uNum = parseInt(nInput.value);
+                const uDenRaw = dInputRaw.value;
+                const uDen = uDenRaw === '' ? 1 : parseInt(uDenRaw);
+
+                icon.classList.remove('hidden');
+
+                if (isNaN(uNum)) {
+                    icon.innerHTML = '<i class="fas fa-times text-red-500"></i>';
+                    return; // Incorrecto por omisión
+                }
+
+                let [sNum, sDen] = simplify(uNum, uDen);
+
+                if (sNum === ans.num && sDen === ans.den) {
+                    // ¿Escribió exactamente la fracción simplificada?
+                    if (uNum === ans.num && uDen === ans.den) {
+                        icon.innerHTML = '<i class="fas fa-check text-green-500"></i>';
+                        correctCount++;
+                    } else {
+                        // Era equivalente pero no simplificó
+                        icon.innerHTML = '<i class="fas fa-exclamation-triangle text-orange-500" title="Falta simplificar"></i>';
+                    }
+                } else {
+                    icon.innerHTML = '<i class="fas fa-times text-red-500"></i>';
+                }
+
+                // Deshabilitar inputs
+                nInput.disabled = true;
+                dInputRaw.disabled = true;
+            });
+
+            // Mostrar resultados
+            document.getElementById('btn-calificar').classList.add('hidden');
+            const resultsDiv = document.getElementById('quiz-results');
+            resultsDiv.classList.remove('hidden');
+            
+            const scoreSpan = document.getElementById('quiz-score');
+            const msgP = document.getElementById('quiz-message');
+            
+            const grade = (correctCount / total) * 100;
+            scoreSpan.innerText = `${correctCount} / ${total} (${Math.round(grade)}%)`;
+
+            if (grade === 100) {
+                msgP.innerHTML = "¡Excelente! Has dominado la división de fracciones. 🎉";
+                msgP.className = "text-lg mt-2 font-bold text-green-600";
+            } else if (grade >= 60) {
+                msgP.innerHTML = "Buen trabajo, pero aún puedes mejorar. ¡Sigue practicando! 💪";
+                msgP.className = "text-lg mt-2 font-bold text-blue-600";
+            } else {
+                msgP.innerHTML = "Necesitas repasar la sección de 'Aprender'. ¡No te rindas! 📚";
+                msgP.className = "text-lg mt-2 font-bold text-orange-600";
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('btn-calificar').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            initQuiz();
+        }
+
+        // === INICIALIZACIÓN ===
+        window.onload = function() {
+            // Inicializar las vistas
+            switchTab('aprender'); // Pestaña inicial por defecto
+            
+            // Inicializar generador de práctica
+            generatePracticeProblem();
+
+            // Inicializar la prueba
+            initQuiz();
+
+            // Permitir presionar Enter en los inputs para comprobar la práctica
+            document.getElementById('prac-ans-num').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') checkPractice();
+            });
+            document.getElementById('prac-ans-den').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') checkPractice();
+            });
+        };
+
+    </script>
+</body>
+</html>
